@@ -1,6 +1,8 @@
 var text = document.getElementById("quote");
 var man = document.getElementById("author");
-var quotes = [
+const card = document.querySelector(".quote-card");
+const button = document.querySelector(".btn-quote");
+const quotes = [
   {
     quote: "“Be yourself; everyone else is already taken.”",
     author: "Oscar Wilde",
@@ -136,18 +138,27 @@ var quotes = [
 ];
 
 var generated = 0;
+async function newQuote() {
+  spinIcon(button); // spins the refresh icon on the button
+  showSkeleton(card); // shows the loading placeholder in the card
 
-function newQuote() {
-  var sec1 = "";
-  var sec2 = "";
-  var random = Math.floor(Math.random() * quotes.length);
-  if (generated === random) {
-    random = Math.floor(Math.random() * quotes.length);
+  try {
+    var sec1 = "";
+    var sec2 = "";
+    var random = Math.floor(Math.random() * quotes.length);
+    if (generated === random) {
+      random = Math.floor(Math.random() * quotes.length);
+    }
+    generated = random;
+    sec1 += quotes[random].quote;
+    sec2 += quotes[random].author;
+
+    await quoteExit(card); // fades the old text out (waits ~180ms)
+    text.innerHTML = sec1;
+    author.innerHTML += sec2;
+
+    quoteEnter(card); // plays the entrance and removes the loading state
+  } catch (error) {
+    showError(card); // shows the error message in the card
   }
-  generated = random;
-  sec1 += quotes[random].quote;
-  sec2 += quotes[random].author;
-
-  text.innerHTML = sec1;
-  author.innerHTML = "--" + sec2;
 }
