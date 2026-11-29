@@ -155,7 +155,7 @@ async function newQuote() {
 
     await quoteExit(card); // fades the old text out (waits ~180ms)
     text.innerHTML = sec1;
-    author.innerHTML += sec2;
+    author.innerHTML = sec2;
 
     quoteEnter(card); // plays the entrance and removes the loading state
   } catch (error) {
